@@ -311,11 +311,17 @@ def run(output: Path, *, seeds: list[int], outer_folds: int, population_size: in
                        ("loss_history", histories), ("splits", splits)):
         _write_rows(output / f"{name}.csv", rows)
     _write_rows(output / "metrics_summary.csv", aggregate_metrics(metrics))
+    build_info_path = Path(core.__file__).parent / "backend_build.json"
+    backend_build = (
+        json.loads(build_info_path.read_text(encoding="utf-8-sig"))
+        if build_info_path.exists()
+        else None
+    )
     summary = dict(
         environment=dict(python=platform.python_version(), platform=platform.platform(),
-                         numpy=np.__version__, sklearn=sklearn.__version__, native_module=core.__file__,
+                         numpy=np.__version__, sklearn=sklearn.__version__, native_module=Path(core.__file__).name,
                          native_sha256=hashlib.sha256(Path(core.__file__).read_bytes()).hexdigest(),
-                         backend_build=json.loads((Path(core.__file__).parent / "backend_build.json").read_text(encoding="utf-8-sig"))),
+                         backend_build=backend_build),
         dataset=dict(n=26, sha256=hashlib.sha256(data_path.read_bytes()).hexdigest(),
                      holdout_train_ids=[records[i].record_id for i in train],
                      holdout_test_ids=[records[i].record_id for i in test],

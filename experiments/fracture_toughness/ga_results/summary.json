@@ -4,14 +4,14 @@
     "platform": "Windows-11-10.0.26300-SP0",
     "numpy": "2.5.4",
     "sklearn": "1.9.1",
-    "native_module": "C:\\Users\\matve\\.codex\\worktrees\\ga-sklearn\\openfll-python\\build\\ga-runtime\\PyFLL\\_core.cp314-win_amd64.pyd",
+    "native_module": "_core.cp314-win_amd64.pyd",
     "native_sha256": "443afa214f01935a7e99b75e0590d6263c14bea21d11948bcf92e097b08bb9bd",
     "backend_build": {
       "upstream_repository": "SPARS-TUSUR/fuzzy-logic-library",
       "upstream_branch": "python/pybind",
       "upstream_commit": "2151216e7e768380297f54fbcfa3fb0e56cf9e1b",
       "upstream_base_commit": "4b2bfe286d131065092e2a5932b3bc0b777d0b0f",
-      "development_branch": "python-serialization",
+      "development_branch": "python/pybind",
       "python": "3.14.7",
       "soabi": "cp314-win_amd64",
       "compiler": "GCC UCRT 16.2.0"

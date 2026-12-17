@@ -53,7 +53,7 @@
     "Training Data_response.xlsx": "95a62944bcb1054b4d6f62c5edbc1ea3f8df46ae761099e717b1c42686709c40"
   },
   "native": {
-    "path": "C:\\Users\\matve\\.codex\\worktrees\\ga-regularization\\fuzzy-logic-library\\build_regularization\\src\\PyFLL\\_core.cp314-win_amd64.pyd",
+    "module": "_core.cp314-win_amd64.pyd",
     "sha256": "67bfda7f6823dfa56b467fef049f0d1ff7bc9445c1f0ff92f1407af3dec032fe"
   },
   "seconds": 358.8115056999959,

@@ -87,7 +87,7 @@ def run(output: Path, seeds: list[int], repeats: int, raw: Path | None,
         predictors: Path | None, response: Path | None) -> dict:
     import PyFLL._core as core
 
-    if "deviation_penalty" not in core.BaseLinearEngine.fit_ga.__doc__:
+    if "deviation_penalty" not in (getattr(core.BaseLinearEngine.fit_ga, "__doc__", None) or ""):
         raise RuntimeError("Build the regularized GA backend before running this stage")
     output.mkdir(parents=True, exist_ok=True)
     data_path = Path(__file__).with_name("article_clean_26.csv")
@@ -196,7 +196,7 @@ def run(output: Path, seeds: list[int], repeats: int, raw: Path | None,
         raw35_penalty_search="excluded: inner CV extrapolation can return non-finite predictions",
         data_sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                      for path in (data_path, raw, predictors, response) if path is not None},
-        native=dict(path=core.__file__, sha256=hashlib.sha256(Path(core.__file__).read_bytes()).hexdigest()),
+        native=dict(module=Path(core.__file__).name, sha256=hashlib.sha256(Path(core.__file__).read_bytes()).hexdigest()),
         seconds=perf_counter() - started, comparisons=comparisons,
     )
     (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

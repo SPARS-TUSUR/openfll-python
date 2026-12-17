@@ -12,13 +12,18 @@ from experiments.fracture_toughness.run_experiment import (
 
 
 @pytest.fixture
-def fracture_data():
-    import openfll
-    if not hasattr(openfll.SugenoEngine, "fit_ga"):
-        pytest.skip("Requires a GA-enabled native backend")
+def fracture_dataset():
     path = Path(__file__).parents[1] / "experiments/fracture_toughness/article_clean_26.csv"
     records = load_observations(path)
     return records, *observations_to_arrays(records)
+
+
+@pytest.fixture
+def fracture_data(fracture_dataset):
+    import openfll
+    if not hasattr(openfll.SugenoEngine, "fit_ga"):
+        pytest.skip("Requires a GA-enabled native backend")
+    return fracture_dataset
 
 
 @pytest.mark.parametrize("joint", [False, True])
@@ -104,9 +109,9 @@ def test_restricted_model_changes_only_three_porosity_widths(fracture_data):
     assert free == 3
 
 
-def test_training_curve_subsets_preserve_strata_and_are_nested(fracture_data):
+def test_training_curve_subsets_preserve_strata_and_are_nested(fracture_dataset):
     from experiments.fracture_toughness.stability_evaluation import training_subset
-    _, X, _ = fracture_data
+    _, X, _ = fracture_dataset
     small = training_subset(X, 0.5, 17)
     middle = training_subset(X, 0.75, 17)
     full = training_subset(X, 1.0, 17)
@@ -118,7 +123,7 @@ def test_training_curve_subsets_preserve_strata_and_are_nested(fracture_data):
 
 def test_restricted_penalty_history_matches_native_objective(fracture_data):
     import openfll
-    if "deviation_penalty" not in openfll.SugenoEngine.fit_ga.__doc__:
+    if "deviation_penalty" not in (getattr(openfll.SugenoEngine.fit_ga, "__doc__", None) or ""):
         pytest.skip("Requires regularized native GA")
     _, X, y = fracture_data
     model = FractureGARegressor(
@@ -136,7 +141,7 @@ def test_restricted_penalty_history_matches_native_objective(fracture_data):
     assert model.loss_history_[-1] == pytest.approx(expected, abs=1e-12)
 
 
-def test_raw_sensitivity_audit_identifies_the_nonfinite_inner_cv_point(fracture_data):
+def test_raw_sensitivity_audit_identifies_the_nonfinite_inner_cv_point(fracture_dataset):
     import csv
     from experiments.fracture_toughness.stability_evaluation import diagnose_inner_cv
 

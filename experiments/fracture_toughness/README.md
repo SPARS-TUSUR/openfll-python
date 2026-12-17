@@ -160,12 +160,12 @@ python -m experiments.fracture_toughness.stability_evaluation `
   --niihara-response-xlsx "C:\path\to\Training Data_response.xlsx"
 ```
 
-Для него требуется собрать C++-ветку `branch/ga-sklearn/experiment` с новыми
+Для него требуется собрать C++ backend из ветки `python/pybind` с новыми
 аргументами `fit_ga(deviation_penalty=..., narrow_sigma_penalty=...)`.
-Коммит backend — `2253725c771bf9d2950ec10a1953615c5ac48268`. В этой Python-ветке
-wheel workflow закреплён на нём и проверяет наличие обоих аргументов.
-Это зависимость от экспериментальной C++-ветки до её интеграции в
-`python/pybind`.
+Коммит backend в `wheel.yml` — `4a8a3426bb5b76d1fda1bd9a9f82f75563156118`
+(включает PR #25 с идентичной реализацией регуляризации из коммита `2253725`,
+на которой были получены сохранённые результаты `stability_results/`).
+Workflow `wheel.yml` проверяет наличие обоих аргументов.
 Обычная сборка backend `2151216` поддерживает первый этап эксперимента.
 
 В расширенном этапе сравниваются исходная модель, широкая настройка MF,
