@@ -358,6 +358,8 @@ class BaseLinearEngine(Generic[_DefuzzerName]):
         elitism_count: int = 2,
         loss: LossType = "mse",
         seed: int = 42,
+        deviation_penalty: float = 0.0,
+        narrow_sigma_penalty: float = 0.0,
     ) -> List[float]:
         """Optimize membership function parameters using a Genetic Algorithm.
 
@@ -374,9 +376,11 @@ class BaseLinearEngine(Generic[_DefuzzerName]):
             elitism_count: Number of best individuals preserved unconditionally (default: 2).
             loss: "mse" | "rmse" | "mae" (default: "mse").
             seed: Random seed for deterministic reproducibility (default: 42).
+            deviation_penalty: Nonnegative coefficient for mean squared log-width changes.
+            narrow_sigma_penalty: Nonnegative coefficient for mean squared negative log-width changes.
 
         Returns:
-            List of float: Best loss history per generation of length `generations`.
+            List of float: Best objective (data loss + penalties) per generation.
         """
         ...
 
