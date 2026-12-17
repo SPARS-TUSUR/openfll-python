@@ -1,0 +1,13 @@
+# Core dependencies (install first, then install pyfuzzylite with --no-deps
+# because pyfuzzylite==8.0.6 metadata pins numpy<2.0 while openfll-python==0.4.0 requires numpy>=2.0).
+openfll-python==0.4.0
+fuzzylab==0.13
+scikit-fuzzy==0.5.0
+networkx>=3.0
+simpful==2.12.0
+scikit-learn>=1.5
+scipy>=1.14
+matplotlib>=3.8
+pytest>=8.0
+# Install separately:
+# pip install --no-deps pyfuzzylite==8.0.6

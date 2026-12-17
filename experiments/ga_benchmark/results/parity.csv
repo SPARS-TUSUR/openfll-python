@@ -1,0 +1,14 @@
+track,t_norm,backend,n_points,max_abs_diff,rmse_diff
+sugeno,prod_and,openfll_pyga_batch,100,0.0,0.0
+sugeno,prod_and,numpy_vec,100,2.220446049250313e-16,6.977643512971219e-17
+sugeno,prod_and,pyfuzzylite,100,0.0,0.0
+sugeno,prod_and,simpful,100,2.220446049250313e-16,6.661338147750939e-17
+sugeno,prod_and,fuzzylab,100,2.220446049250313e-16,7.65168414856311e-17
+sugeno,min,openfll_pyga_batch,100,0.0,0.0
+sugeno,min,numpy_vec,100,1.6653345369377348e-16,7.259024953699689e-17
+sugeno,min,pyfuzzylite,100,0.0,0.0
+sugeno,min,simpful,100,1.6653345369377348e-16,6.304854800243424e-17
+sugeno,min,fuzzylab,100,2.7755575615628914e-16,8.418682910850739e-17
+mamdani,min,pyfuzzylite_mamdani,50,2.4424906541753444e-15,5.169086136308228e-16
+mamdani,min,scikit_fuzzy,50,0.0005681433803613745,0.00022573094825330256
+mamdani,min,fuzzylab_mamdani,50,0.0011468912093759442,0.0003760029925855223

@@ -1,0 +1,930 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 16,
+    "packages": {
+      "openfll_python": "0.4.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "pyfuzzylite": "8.0.6",
+      "fuzzylab": "0.13",
+      "scikit-fuzzy": "0.5.0",
+      "simpful": "2.12.0"
+    },
+    "backend_build": {
+      "upstream_repository": "SPARS-TUSUR/fuzzy-logic-library",
+      "upstream_branch": "python/pybind",
+      "upstream_commit": "2151216e7e768380297f54fbcfa3fb0e56cf9e1b",
+      "development_branch": "python/pybind",
+      "python": "3.14.10",
+      "soabi": "cp314-win_amd64",
+      "compiler": "GCC UCRT 16.2.0"
+    },
+    "blas_threads_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "parity": [
+    {
+      "track": "sugeno",
+      "t_norm": "prod_and",
+      "backend": "openfll_pyga_batch",
+      "n_points": 100,
+      "max_abs_diff": 0.0,
+      "rmse_diff": 0.0
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "prod_and",
+      "backend": "numpy_vec",
+      "n_points": 100,
+      "max_abs_diff": 2.220446049250313e-16,
+      "rmse_diff": 6.977643512971219e-17
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "prod_and",
+      "backend": "pyfuzzylite",
+      "n_points": 100,
+      "max_abs_diff": 0.0,
+      "rmse_diff": 0.0
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "prod_and",
+      "backend": "simpful",
+      "n_points": 100,
+      "max_abs_diff": 2.220446049250313e-16,
+      "rmse_diff": 6.661338147750939e-17
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "prod_and",
+      "backend": "fuzzylab",
+      "n_points": 100,
+      "max_abs_diff": 2.220446049250313e-16,
+      "rmse_diff": 7.65168414856311e-17
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "min",
+      "backend": "openfll_pyga_batch",
+      "n_points": 100,
+      "max_abs_diff": 0.0,
+      "rmse_diff": 0.0
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "min",
+      "backend": "numpy_vec",
+      "n_points": 100,
+      "max_abs_diff": 1.6653345369377348e-16,
+      "rmse_diff": 7.259024953699689e-17
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "min",
+      "backend": "pyfuzzylite",
+      "n_points": 100,
+      "max_abs_diff": 0.0,
+      "rmse_diff": 0.0
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "min",
+      "backend": "simpful",
+      "n_points": 100,
+      "max_abs_diff": 1.6653345369377348e-16,
+      "rmse_diff": 6.304854800243424e-17
+    },
+    {
+      "track": "sugeno",
+      "t_norm": "min",
+      "backend": "fuzzylab",
+      "n_points": 100,
+      "max_abs_diff": 2.7755575615628914e-16,
+      "rmse_diff": 8.418682910850739e-17
+    },
+    {
+      "track": "mamdani",
+      "t_norm": "min",
+      "backend": "pyfuzzylite_mamdani",
+      "n_points": 50,
+      "max_abs_diff": 2.4424906541753444e-15,
+      "rmse_diff": 5.169086136308228e-16
+    },
+    {
+      "track": "mamdani",
+      "t_norm": "min",
+      "backend": "scikit_fuzzy",
+      "n_points": 50,
+      "max_abs_diff": 0.0005681433803613745,
+      "rmse_diff": 0.00022573094825330256
+    },
+    {
+      "track": "mamdani",
+      "t_norm": "min",
+      "backend": "fuzzylab_mamdani",
+      "n_points": 50,
+      "max_abs_diff": 0.0011468912093759442,
+      "rmse_diff": 0.0003760029925855223
+    }
+  ],
+  "e1_summary": [
+    {
+      "n_samples": 50,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.0270389998331666,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.030110244803080846,
+      "median_test_rmse": 0.14563766935046202
+    },
+    {
+      "n_samples": 50,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 0.13155649974942207,
+      "speedup_openfll_cpp": 4.865435132998231,
+      "median_ms_per_eval": 0.14617388861046898,
+      "median_test_rmse": 0.21770966924945154
+    },
+    {
+      "n_samples": 50,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.04674519971013069,
+      "speedup_openfll_cpp": 1.7288065386498526,
+      "median_ms_per_eval": 0.05240493241046042,
+      "median_test_rmse": 0.21770966924945157
+    },
+    {
+      "n_samples": 50,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 0.5890006003901362,
+      "speedup_openfll_cpp": 21.783372314964694,
+      "median_ms_per_eval": 0.6544451115445958,
+      "median_test_rmse": 0.21770966924945154
+    },
+    {
+      "n_samples": 50,
+      "backend": "simpful",
+      "status": "completed",
+      "median_wall_time_s": 9.561077600345016,
+      "speedup_openfll_cpp": 353.60322716586575,
+      "median_ms_per_eval": 10.718696861373337,
+      "median_test_rmse": 0.21770966924945157
+    },
+    {
+      "n_samples": 50,
+      "backend": "fuzzylab",
+      "status": "completed",
+      "median_wall_time_s": 5.250796600244939,
+      "speedup_openfll_cpp": 194.1934477104513,
+      "median_ms_per_eval": 5.855275560253939,
+      "median_test_rmse": 0.21770966924945157
+    },
+    {
+      "n_samples": 200,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.10963399987667799,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.12208685955086636,
+      "median_test_rmse": 0.14677139331701902
+    },
+    {
+      "n_samples": 200,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 0.2453557001426816,
+      "speedup_openfll_cpp": 2.2379526462472445,
+      "median_ms_per_eval": 0.27261744460297954,
+      "median_test_rmse": 0.11143694705864708
+    },
+    {
+      "n_samples": 200,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.06516969949007034,
+      "speedup_openfll_cpp": 0.5944296437544612,
+      "median_ms_per_eval": 0.07265295372360127,
+      "median_test_rmse": 0.11143694705864707
+    },
+    {
+      "n_samples": 200,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 0.3460551993921399,
+      "speedup_openfll_cpp": 3.1564587607986643,
+      "median_ms_per_eval": 0.38450577710237765,
+      "median_test_rmse": 0.11143694705864708
+    },
+    {
+      "n_samples": 200,
+      "backend": "simpful",
+      "status": "completed",
+      "median_wall_time_s": 38.91199210006744,
+      "speedup_openfll_cpp": 354.9263197898249,
+      "median_ms_per_eval": 43.38014726874854,
+      "median_test_rmse": 0.11143694705864707
+    },
+    {
+      "n_samples": 200,
+      "backend": "fuzzylab",
+      "status": "completed",
+      "median_wall_time_s": 20.699586499482393,
+      "speedup_openfll_cpp": 188.80626924828394,
+      "median_ms_per_eval": 22.999540554980438,
+      "median_test_rmse": 0.11143694705864707
+    },
+    {
+      "n_samples": 1000,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.5417139008641243,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.6032448784678445,
+      "median_test_rmse": 0.25534930786989085
+    },
+    {
+      "n_samples": 1000,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 0.6933152992278337,
+      "speedup_openfll_cpp": 1.279855100860214,
+      "median_ms_per_eval": 0.7703503324753709,
+      "median_test_rmse": 0.1696023647133555
+    },
+    {
+      "n_samples": 1000,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.17038240004330873,
+      "speedup_openfll_cpp": 0.3145246961016143,
+      "median_ms_per_eval": 0.18942300023304093,
+      "median_test_rmse": 0.1696023647133555
+    },
+    {
+      "n_samples": 1000,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 0.45699690002948046,
+      "speedup_openfll_cpp": 0.8436130202686214,
+      "median_ms_per_eval": 0.509316555948721,
+      "median_test_rmse": 0.1696023647133555
+    },
+    {
+      "n_samples": 1000,
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 187.06831055359604,
+      "speedup_openfll_cpp": 345.3267679769539,
+      "median_ms_per_eval": 208.31660417995104,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_samples": 1000,
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 102.71502733906155,
+      "speedup_openfll_cpp": 189.61120837994724,
+      "median_ms_per_eval": 114.38199035530239,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_samples": 5000,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 2.945769799873233,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 3.2803672604378984,
+      "median_test_rmse": 0.24186537167799124
+    },
+    {
+      "n_samples": 5000,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 3.3105284003540874,
+      "speedup_openfll_cpp": 1.1238245434169878,
+      "median_ms_per_eval": 3.6927355378197984,
+      "median_test_rmse": 0.23538470549781515
+    },
+    {
+      "n_samples": 5000,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.6664570001885295,
+      "speedup_openfll_cpp": 0.2262420506236467,
+      "median_ms_per_eval": 0.7424570792411748,
+      "median_test_rmse": 0.23538470549781518
+    },
+    {
+      "n_samples": 5000,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 1.0115646999329329,
+      "speedup_openfll_cpp": 0.3433957059293853,
+      "median_ms_per_eval": 1.1239607777032588,
+      "median_test_rmse": 0.23538470549781515
+    },
+    {
+      "n_samples": 5000,
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 920.3817594811942,
+      "speedup_openfll_cpp": 312.441847805216,
+      "median_ms_per_eval": 1024.9240083309512,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_samples": 5000,
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 512.6353668656666,
+      "speedup_openfll_cpp": 174.0242455088402,
+      "median_ms_per_eval": 570.8634374896064,
+      "median_test_rmse": NaN
+    }
+  ],
+  "e2_summary": [
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.2646140996366739,
+      "speedup_openfll_cpp": 1.0,
+      "median_test_rmse": 0.19960277185618505
+    },
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 0.3806031998246908,
+      "speedup_openfll_cpp": 1.438333030429122,
+      "median_test_rmse": 0.16417475777846666
+    },
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.09902570024132729,
+      "speedup_openfll_cpp": 0.37422684723638555,
+      "median_test_rmse": 0.1641747577784666
+    },
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 0.3721928000450134,
+      "speedup_openfll_cpp": 1.4065493885475093,
+      "median_test_rmse": 0.16417475777846666
+    },
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 99.66012758828167,
+      "speedup_openfll_cpp": 376.6244040854933,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_rules": 9,
+      "n_params": 21,
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 53.96640810264754,
+      "speedup_openfll_cpp": 203.94381167422918,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.7541310004889965,
+      "speedup_openfll_cpp": 1.0,
+      "median_test_rmse": 0.19966703711305767
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 1.0215876996517181,
+      "speedup_openfll_cpp": 1.354655489549291,
+      "median_test_rmse": 0.18751581886690313
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.1428378000855446,
+      "speedup_openfll_cpp": 0.18940714543351905,
+      "median_test_rmse": 0.18751581886690313
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 0.9651376996189356,
+      "speedup_openfll_cpp": 1.2798011207510596,
+      "median_test_rmse": 0.18751581886690313
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 353.72869120134663,
+      "speedup_openfll_cpp": 469.05470133435773,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_rules": 25,
+      "n_params": 45,
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 135.44503934960812,
+      "speedup_openfll_cpp": 179.6041261555119,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 1.4517310000956059,
+      "speedup_openfll_cpp": 1.0,
+      "median_test_rmse": 0.14106851087486122
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 1.9071138994768262,
+      "speedup_openfll_cpp": 1.3136826997227657,
+      "median_test_rmse": 0.2174862262832693
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.1629444994032383,
+      "speedup_openfll_cpp": 0.1122415236655464,
+      "median_test_rmse": 0.21748622628326927
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 1.805816499516368,
+      "speedup_openfll_cpp": 1.2439057231659607,
+      "median_test_rmse": 0.2174862262832693
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 869.9001218539973,
+      "speedup_openfll_cpp": 599.2157788162606,
+      "median_test_rmse": NaN
+    },
+    {
+      "n_rules": 49,
+      "n_params": 77,
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 260.42865920532495,
+      "speedup_openfll_cpp": 179.39181514218131,
+      "median_test_rmse": NaN
+    }
+  ],
+  "e3_summary": [
+    {
+      "method": "grid",
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 2.1037293998524547,
+      "speedup_openfll_cpp": 1.0,
+      "median_test_rmse": 0.2708865505700079
+    },
+    {
+      "method": "grid",
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 4.132862200029194,
+      "speedup_openfll_cpp": 1.96454078187007,
+      "median_test_rmse": 0.2687495092811799
+    },
+    {
+      "method": "grid",
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 1.2086119996383786,
+      "speedup_openfll_cpp": 0.5745092499649169,
+      "median_test_rmse": 0.26874950928117997
+    },
+    {
+      "method": "grid",
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 6.261821200139821,
+      "speedup_openfll_cpp": 2.9765335791661203,
+      "median_test_rmse": 0.2687495092811799
+    },
+    {
+      "method": "grid",
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 693.9073808092091,
+      "speedup_openfll_cpp": 329.8463104893036,
+      "median_test_rmse": NaN
+    },
+    {
+      "method": "grid",
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 379.12477501668036,
+      "speedup_openfll_cpp": 180.21556148964325,
+      "median_test_rmse": NaN
+    },
+    {
+      "method": "random",
+      "backend": "openfll_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 1.1141931004822254,
+      "speedup_openfll_cpp": 1.0,
+      "median_test_rmse": 0.2986713917123327
+    },
+    {
+      "method": "random",
+      "backend": "openfll_pyga_batch",
+      "status": "completed",
+      "median_wall_time_s": 2.1785824997350574,
+      "speedup_openfll_cpp": 1.9553006555077048,
+      "median_test_rmse": 0.27243963808988614
+    },
+    {
+      "method": "random",
+      "backend": "numpy_vec",
+      "status": "completed",
+      "median_wall_time_s": 0.6377186002209783,
+      "speedup_openfll_cpp": 0.5723591359028988,
+      "median_test_rmse": 0.2724396380898861
+    },
+    {
+      "method": "random",
+      "backend": "pyfuzzylite",
+      "status": "completed",
+      "median_wall_time_s": 3.23284550011158,
+      "speedup_openfll_cpp": 2.901512761757721,
+      "median_test_rmse": 0.27243963808988614
+    },
+    {
+      "method": "random",
+      "backend": "simpful",
+      "status": "projected",
+      "median_wall_time_s": 360.8318380207888,
+      "speedup_openfll_cpp": 323.8503611848071,
+      "median_test_rmse": NaN
+    },
+    {
+      "method": "random",
+      "backend": "fuzzylab",
+      "status": "projected",
+      "median_wall_time_s": 197.1448830086738,
+      "speedup_openfll_cpp": 176.93960133422925,
+      "median_test_rmse": NaN
+    }
+  ],
+  "e4_summary": [
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "serial",
+      "n_jobs": 1,
+      "median_wall_time_s": 5.6174893993884325,
+      "parallel_speedup": 1.0
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "threading",
+      "n_jobs": 2,
+      "median_wall_time_s": 3.1395569005981088,
+      "parallel_speedup": 1.7892618535813953
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "threading",
+      "n_jobs": 4,
+      "median_wall_time_s": 2.045281599275768,
+      "parallel_speedup": 2.746560376516163
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "threading",
+      "n_jobs": 8,
+      "median_wall_time_s": 1.594033899717033,
+      "parallel_speedup": 3.5240714770154065
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "loky",
+      "n_jobs": 2,
+      "median_wall_time_s": 3.308387699536979,
+      "parallel_speedup": 1.6979537797745472
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "loky",
+      "n_jobs": 4,
+      "median_wall_time_s": 2.0595046998932958,
+      "parallel_speedup": 2.7275924156324955
+    },
+    {
+      "backend": "openfll_cpp_ga",
+      "parallel_backend": "loky",
+      "n_jobs": 8,
+      "median_wall_time_s": 1.6240600002929568,
+      "parallel_speedup": 3.4589174035288837
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "serial",
+      "n_jobs": 1,
+      "median_wall_time_s": 2.7083373004570603,
+      "parallel_speedup": 1.0
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "threading",
+      "n_jobs": 2,
+      "median_wall_time_s": 3.3823186000809073,
+      "parallel_speedup": 0.8007339404372714
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "threading",
+      "n_jobs": 4,
+      "median_wall_time_s": 4.3907269993796945,
+      "parallel_speedup": 0.6168311764406404
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "threading",
+      "n_jobs": 8,
+      "median_wall_time_s": 4.785498700104654,
+      "parallel_speedup": 0.565946721581563
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "loky",
+      "n_jobs": 2,
+      "median_wall_time_s": 1.570393200032413,
+      "parallel_speedup": 1.7246236804904402
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "loky",
+      "n_jobs": 4,
+      "median_wall_time_s": 1.026270099915564,
+      "parallel_speedup": 2.6390102378310423
+    },
+    {
+      "backend": "numpy_vec",
+      "parallel_backend": "loky",
+      "n_jobs": 8,
+      "median_wall_time_s": 0.8136186003684998,
+      "parallel_speedup": 3.3287553888645305
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "serial",
+      "n_jobs": 1,
+      "median_wall_time_s": 12.208499900065362,
+      "parallel_speedup": 1.0
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "threading",
+      "n_jobs": 2,
+      "median_wall_time_s": 13.032577000558376,
+      "parallel_speedup": 0.936767908568067
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "threading",
+      "n_jobs": 4,
+      "median_wall_time_s": 13.67532190028578,
+      "parallel_speedup": 0.892739490089095
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "threading",
+      "n_jobs": 8,
+      "median_wall_time_s": 14.62124489992857,
+      "parallel_speedup": 0.8349836134763741
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "loky",
+      "n_jobs": 2,
+      "median_wall_time_s": 7.315065300092101,
+      "parallel_speedup": 1.6689529620346177
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "loky",
+      "n_jobs": 4,
+      "median_wall_time_s": 4.379199899733067,
+      "parallel_speedup": 2.787838002281999
+    },
+    {
+      "backend": "pyfuzzylite",
+      "parallel_backend": "loky",
+      "n_jobs": 8,
+      "median_wall_time_s": 3.6297414992004633,
+      "parallel_speedup": 3.363462633015209
+    }
+  ],
+  "e5_summary": [
+    {
+      "series": "E5_single",
+      "n_samples": 50,
+      "backend": "openfll_mamdani_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.06774610001593828,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.1450665953232083,
+      "median_test_rmse": 0.47198326373583455
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 50,
+      "backend": "scikit_fuzzy",
+      "status": "completed",
+      "median_wall_time_s": 5.534080100245774,
+      "speedup_openfll_cpp": 81.688541465026,
+      "median_ms_per_eval": 11.89021168687901,
+      "median_test_rmse": 0.44016035677840687
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 50,
+      "backend": "pyfuzzylite_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 0.2535721994936466,
+      "speedup_openfll_cpp": 3.7429785542487313,
+      "median_ms_per_eval": 0.542981155232648,
+      "median_test_rmse": 0.4266109483129244
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 50,
+      "backend": "fuzzylab_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 5.665076400153339,
+      "speedup_openfll_cpp": 83.62217749539154,
+      "median_ms_per_eval": 12.179697402128022,
+      "median_test_rmse": 0.41171970370003436
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 200,
+      "backend": "openfll_mamdani_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.24686739966273308,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.5286239821471801,
+      "median_test_rmse": 0.4247223645443256
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 200,
+      "backend": "scikit_fuzzy",
+      "status": "completed",
+      "median_wall_time_s": 13.82661300059408,
+      "speedup_openfll_cpp": 56.00825795339446,
+      "median_ms_per_eval": 29.711694217324894,
+      "median_test_rmse": 0.41393140822299657
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 200,
+      "backend": "pyfuzzylite_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 0.30175380036234856,
+      "speedup_openfll_cpp": 1.2223315057986617,
+      "median_ms_per_eval": 0.6531467540310575,
+      "median_test_rmse": 0.42408510402497224
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 200,
+      "backend": "fuzzylab_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 21.751348899677396,
+      "speedup_openfll_cpp": 88.1094422730332,
+      "median_ms_per_eval": 46.852411778057416,
+      "median_test_rmse": 0.3789608356848373
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 500,
+      "backend": "openfll_mamdani_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 0.5948553998023272,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 1.2737802993625849,
+      "median_test_rmse": 0.4329664322951517
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 500,
+      "backend": "scikit_fuzzy",
+      "status": "completed",
+      "median_wall_time_s": 30.80272570066154,
+      "speedup_openfll_cpp": 51.78187120920044,
+      "median_ms_per_eval": 65.95872741041015,
+      "median_test_rmse": 0.39402551863158397
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 500,
+      "backend": "pyfuzzylite_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 0.4606142994016409,
+      "speedup_openfll_cpp": 0.7743298616011637,
+      "median_ms_per_eval": 0.9970006480554998,
+      "median_test_rmse": 0.4054170857913876
+    },
+    {
+      "series": "E5_single",
+      "n_samples": 500,
+      "backend": "fuzzylab_mamdani",
+      "status": "projected",
+      "median_wall_time_s": 54.032211653814,
+      "speedup_openfll_cpp": 90.83251437537446,
+      "median_ms_per_eval": 115.70066735292079,
+      "median_test_rmse": NaN
+    },
+    {
+      "series": "E5_grid",
+      "n_samples": 100,
+      "backend": "openfll_mamdani_cpp_ga",
+      "status": "completed",
+      "median_wall_time_s": 1.0985650001093745,
+      "speedup_openfll_cpp": 1.0,
+      "median_ms_per_eval": 0.16904218277915897,
+      "median_test_rmse": 0.42995795873690373
+    },
+    {
+      "series": "E5_grid",
+      "n_samples": 100,
+      "backend": "scikit_fuzzy",
+      "status": "completed",
+      "median_wall_time_s": 81.13343359995633,
+      "speedup_openfll_cpp": 73.85401281843004,
+      "median_ms_per_eval": 12.955482440902921,
+      "median_test_rmse": 0.3366798612880751
+    },
+    {
+      "series": "E5_grid",
+      "n_samples": 100,
+      "backend": "pyfuzzylite_mamdani",
+      "status": "completed",
+      "median_wall_time_s": 3.268121799454093,
+      "speedup_openfll_cpp": 2.974900710589464,
+      "median_ms_per_eval": 0.5558760162658304,
+      "median_test_rmse": 0.3178225834525348
+    },
+    {
+      "series": "E5_grid",
+      "n_samples": 100,
+      "backend": "fuzzylab_mamdani",
+      "status": "projected",
+      "median_wall_time_s": 95.89633430354297,
+      "speedup_openfll_cpp": 87.29236257662988,
+      "median_ms_per_eval": 15.795805353902647,
+      "median_test_rmse": NaN
+    }
+  ],
+  "total_seconds": 2046.948987999931
+}
